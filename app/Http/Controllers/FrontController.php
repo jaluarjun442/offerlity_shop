@@ -68,6 +68,17 @@ class FrontController extends Controller
         $category_data = Category::get();
         return view('front.category.categories', compact('category_data'));
     }
+    public function go_to_product($product_id)
+    {
+        $data = Products::where('id', $product_id)
+            ->first();
+        if ($data) {
+            return view('front.product.go_to_product', compact('data'));
+        } else {
+            $data = null;
+            return view('front.product.go_to_product', compact('data'));
+        }
+    }
     public function product($id, $slug)
     {
         $data = Products::with(['categories', 'products_attributes', 'products_images'])

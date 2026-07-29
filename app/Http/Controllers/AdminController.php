@@ -215,7 +215,7 @@ class AdminController extends Controller
     public function save_category(Request $request)
     {
         $request->validate([
-            'image' => 'required|image|mimes:jpeg,png,jpg', // max 2MB
+            'image' => 'required|image', // max 2MB
             'name' => 'required|string',
             'parent_category_id' => 'nullable|integer', // Assuming parent_category_id is an integer
         ]);
@@ -304,6 +304,8 @@ class AdminController extends Controller
         $name = $request->post('name') ?? '';
         $body = $request->post('body') ?? '';
         $price = $request->post('price') ?? '';
+        $buy_now_text = $request->post('buy_now_text') ?? '';
+        $buy_now_link = $request->post('buy_now_link') ?? '';
 
         $slug = Str::slug($request->post('name'), '_');
         $data = Products::where('id', $request->post('id'))
@@ -311,6 +313,8 @@ class AdminController extends Controller
                 [
                     // 'category_id' => $category_id,
                     'name' => $name,
+                    'buy_now_text' => $buy_now_text,
+                    'buy_now_link' => $buy_now_link,
                     'slug' => $slug,
                     'price' => $price,
                     'body' => $body
@@ -348,13 +352,16 @@ class AdminController extends Controller
         $name = $request->post('name') ?? '';
         $body = $request->post('body') ?? '';
         $price = $request->post('price') ?? '';
-
+        $buy_now_text = $request->post('buy_now_text') ?? '';
+        $buy_now_link = $request->post('buy_now_link') ?? '';
 
 
         $slug = Str::slug($request->post('name'), '_');
         $data = Products::create(
             [
                 'name' => $name,
+                'buy_now_text' => $buy_now_text,
+                'buy_now_link' => $buy_now_link,
                 'image' => "",
                 'slug' => $slug,
                 'price' => $price,

@@ -40,6 +40,14 @@
                                 <textarea class="form-control" id="body" name="body"></textarea>
                             </div>
                             <div class="form-group col-md-6">
+                                <label for="inputEmail4">Buy Now Text</label>
+                                <input type="text" class="form-control" id="buy_now_text" name="buy_now_text" placeholder="Buy Now Text">
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="inputEmail4">Buy Now Link</label>
+                                <input type="text" class="form-control" id="buy_now_link" name="buy_now_link" placeholder="Buy Now Link">
+                            </div>
+                            <div class="form-group col-md-6">
                                 <label for="inputPassword4">Attributes</label>
                                 <div class="attribute-input-container">
                                     <div class="row attribute-row">

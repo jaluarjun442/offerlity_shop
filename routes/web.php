@@ -28,6 +28,7 @@ Route::get('/', [FrontController::class, 'index'])->name('home');
 Route::get('/categories', [FrontController::class, 'categories'])->name('categories');
 Route::get('/category/{slug}', [FrontController::class, 'category'])->name('category');
 Route::get('/product/{id}/{slug}', [FrontController::class, 'product'])->name('product');
+Route::get('/go_to_product/{product_id}', [FrontController::class, 'go_to_product'])->name('go_to_product');
 
 Route::get('/page/{slug}', [FrontController::class, 'page'])->name('page');
 

@@ -56,6 +56,14 @@
                                 <label for="inputEmail4">Body</label>
                                 <textarea class="form-control" id="body" name="body"><?php echo $product_data['body']; ?></textarea>
                             </div>
+                            <div class="form-group col-md-6">
+                                <label for="inputEmail4">Buy Now Text</label>
+                                <input type="text" class="form-control" value="<?php echo $product_data['buy_now_text']; ?>" id="buy_now_text" name="buy_now_text" placeholder="Buy Now Text">
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="inputEmail4">Buy Now Link</label>
+                                <input type="text" class="form-control" value="<?php echo $product_data['buy_now_link']; ?>" id="buy_now_link" name="buy_now_link" placeholder="Buy Now Link">
+                            </div>
                             <div class="form-group col-md-12">
                                 <label for="inputPassword4">Attributes</label>
                                 <div class="attribute-input-container">

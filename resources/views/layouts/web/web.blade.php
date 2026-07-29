@@ -97,7 +97,6 @@
                 <a href="#0" class="btn_close_top_panel"><i class="ti-close"></i></a>
                 <small>What are you looking for?</small>
             </div>
-            <!-- /header_panel -->
 
             <div class="container">
                 <div class="search-input">
@@ -105,7 +104,6 @@
                     <button type="submit"><i class="ti-search"></i></button>
                 </div>
             </div>
-            <!-- /related -->
         </div>
         <!-- /search_panel -->
         @yield('content')

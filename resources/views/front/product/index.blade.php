@@ -74,7 +74,12 @@
                     </div>
                     <div class="row mt-2">
                         <div class="col-lg-6 col-md-6">
-                            <div class="btn_add_to_cart"><a href="#0" class="btn_1 action_btn"><i class="ti-shopping-cart"></i> Buy Now</a></div>
+                            <div class="" style="width: 100%;">
+                                <a target="_blank" href="{{ route('go_to_product', ['product_id' => $data['id']]) }}" class="btn_1 action_btn">
+                                    <!-- <i class="ti-shopping-cart"></i> -->
+                                    {{ $data->buy_now_text }}
+                                </a>
+                            </div>
                         </div>
                         <!-- <div class="col-lg-6 col-md-6">
                             <div class="btn_add_to_cart"><a href="#0" class="btn_1 action_btn wish_btn"><i class="ti-heart"></i><span> Add to Wishlist</span></a></div>
