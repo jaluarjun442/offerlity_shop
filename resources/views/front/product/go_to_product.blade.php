@@ -70,24 +70,34 @@
 </head>
 
 <body>
-
-    <div class="container">
-        <div class="spinner"></div>
-        <h1>Connecting you to your product</h1>
-        <p>Please wait while we redirect you...</p>
-        <p style="font-size: 0.875rem;">
-            If you are not redirected automatically,
-            <a id="redirect-link" class="fallback-link" href="{{ $data['buy_now_link']; }}">click here</a>.
-        </p>
-    </div>
-
     <?php
-    http_response_code(302);
-
-    header("Refresh: 3; url={$data['buy_now_link']}");
-    // header("Location: https://example.com", true, 302);
-    exit();
+    if ($data != null) {
     ?>
+        <div class="container">
+            <div class="spinner"></div>
+            <h1>Connecting you to your product</h1>
+            <p>Please wait while we redirect you...</p>
+            <p style="font-size: 0.875rem;">
+                If you are not redirected automatically,
+                <a id="redirect-link" class="fallback-link" href="{{ $data['buy_now_link']; }}">click here</a>.
+            </p>
+        </div>
+        <?php
+        http_response_code(302);
+
+        header("Refresh: 3; url={$data['buy_now_link']}");
+        // header("Location: https://example.com", true, 302);
+        exit();
+        ?>
+    <?php } else { ?>
+        <div class="container">
+            <div class="spinner"></div>
+            <h1>Oooops... Product Not Found.</h1>
+
+        </div>
+    <?php } ?>
+
+
 </body>
 
 </html>

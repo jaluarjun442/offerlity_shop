@@ -41,7 +41,7 @@
                             </div>
                             <div class="form-group col-md-6">
                                 <label for="inputEmail4">Buy Now Text</label>
-                                <input type="text" class="form-control" id="buy_now_text" name="buy_now_text" placeholder="Buy Now Text">
+                                <input type="text" value="Buy Now" class="form-control" id="buy_now_text" name="buy_now_text" placeholder="Buy Now Text">
                             </div>
                             <div class="form-group col-md-6">
                                 <label for="inputEmail4">Buy Now Link</label>

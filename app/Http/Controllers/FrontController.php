@@ -55,7 +55,7 @@ class FrontController extends Controller
             })
             ->orderBy('id', 'desc')
             ->latest()
-            ->paginate(5);
+            ->paginate(8);
         $category_data = Category::with('childCategory')->where('slug', $slug)->first();
         if ($request->ajax()) {
             return view('front.category.products_data', compact('data'))->render();
