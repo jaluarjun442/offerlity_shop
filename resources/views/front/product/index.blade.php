@@ -68,7 +68,7 @@
                     <div class="row">
                         <div class="col-lg-4 col-md-6">
                             <div class="price_main">
-                                <span class="new_price">$. {{ number_format($data->price, 2) }}</span>
+                                <span class="new_price">${{ number_format($data->price, 2) }}</span>
                             </div>
                         </div>
                     </div>
@@ -129,7 +129,7 @@
                         <h3>{{ $product->name }}</h3>
                     </a>
                     <div class="price_box">
-                        <span class="new_price">$. {{ number_format($product->price, 2) }}</span>
+                        <span class="new_price">${{ number_format($product->price, 2) }}</span>
                         <!-- <span class="old_price">$60.00</span> -->
                     </div>
                     <ul>
