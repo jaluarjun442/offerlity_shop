@@ -13,7 +13,7 @@
                 <h3>{{ $product->name }}</h3>
             </a>
             <div class="price_box">
-                <span class="new_price">Rs. {{ number_format($product->price, 2) }}</span>
+                <span class="new_price">$. {{ number_format($product->price, 2) }}</span>
                 <!-- <span class="old_price">$60.00</span> -->
             </div>
             <!-- <ul>
