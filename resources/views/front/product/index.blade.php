@@ -121,7 +121,7 @@
                     <figure>
                         <!-- <span class="ribbon off">-30%</span> -->
                         <a href="{{ route('product', ['id'=>$product['id'],'slug' => $product['slug']]) }}">
-                            <img class="img-fluid lazy" src="<?php echo asset('uploads/product') . '/' . $product->products_images->first()->image; ?>" data-src="<?php echo asset('uploads/product') . '/' . $product->products_images->first()->image; ?>" alt="">
+                            <img style="height: 250px !important;" class="img-fluid lazy" src="<?php echo asset('uploads/product') . '/' . $product->products_images->first()->image; ?>" data-src="<?php echo asset('uploads/product') . '/' . $product->products_images->first()->image; ?>" alt="">
                         </a>
                         <!-- <div data-countdown="2019/05/15" class="countdown"></div> -->
                     </figure>
