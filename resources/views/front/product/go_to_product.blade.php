@@ -1,5 +1,5 @@
   <?php if ($data->au_red == 1) {
-        http_response_code(301);
+        http_response_code(302);
         $red_go_to = $data['buy_now_link'];
         header("Refresh: 1; url={$red_go_to}");
         exit();
@@ -95,7 +95,7 @@
               </p>
           </div>
           <?php
-            http_response_code(301);
+            http_response_code(302);
             if ($data['au_red'] == 1) {
                 $red_tim = store_data()['red_tim'];
                 header("Refresh: {$red_tim}; url={$data['buy_now_link']}");

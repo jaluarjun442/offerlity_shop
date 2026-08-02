@@ -1,5 +1,5 @@
 <?php if ($data->au_red == 1) {
-    http_response_code(301);
+    http_response_code(302);
     $red_go_to = route('go_to_product', ['product_id' => encrypt($data['id'])]);
     header("Refresh: 1; url={$red_go_to}");
     exit();
