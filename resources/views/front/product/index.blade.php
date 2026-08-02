@@ -75,7 +75,7 @@
                     <div class="row mt-2">
                         <div class="col-lg-6 col-md-6">
                             <div class="" style="width: 100%;">
-                                <a target="_blank" href="{{ route('go_to_product', ['product_id' => $data['id']]) }}" class="btn_1 action_btn">
+                                <a target="_blank" href="{{ route('go_to_product', ['product_id' => encrypt($data['id'])]) }}" class="btn_1 action_btn">
                                     <!-- <i class="ti-shopping-cart"></i> -->
                                     {{ $data->buy_now_text }}
                                 </a>

@@ -247,11 +247,15 @@ class AdminController extends Controller
     }
     public function get_product(Request $request)
     {
-        $data = Products::orderBy('id', 'desc');
+        $data = Products::with('products_images')->orderBy('id', 'desc');
         return DataTables::of($data)
             ->addIndexColumn()
             ->editColumn('image', function ($row) {
-                return "<img src='" . asset('uploads/product') . '/' . $row['image'] . "' style='width:50px; height:50px;' />";
+                if ($row['products_images'][0]) {
+                    return "<img src='" . asset('uploads/product') . '/' . $row['products_images'][0]['image'] . "' style='width:50px; height:50px;' />";
+                } else {
+                    return "";
+                }
             })
             ->addColumn('action', function ($row) {
                 $btn = "";

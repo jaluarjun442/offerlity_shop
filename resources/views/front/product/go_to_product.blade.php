@@ -74,6 +74,12 @@
     if ($data != null) {
     ?>
         <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <img style="width: 250px; height: auto;" src="<?php echo asset('uploads/product') . '/' . $data->products_images->first()['image']; ?>" />
+                    <h3>{{ $data['name']; }}</h3>
+                </div>
+            </div>
             <div class="spinner"></div>
             <h1>Connecting you to your product</h1>
             <p>Please wait while we redirect you...</p>

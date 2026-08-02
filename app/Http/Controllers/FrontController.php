@@ -28,7 +28,7 @@ class FrontController extends Controller
     {
         $data = Products::orderBy('id', 'desc')
             ->latest()
-            ->paginate(8);;
+            ->paginate(12);;
         $category_data = Category::where('parent_category_id', null)->get();
         if ($request->ajax()) {
             return view('products_data', compact('data'))->render();
@@ -70,7 +70,8 @@ class FrontController extends Controller
     }
     public function go_to_product($product_id)
     {
-        $data = Products::where('id', $product_id)
+        $product_id = decrypt($product_id);
+        $data = Products::with('products_images')->where('id', $product_id)
             ->first();
         if ($data) {
             return view('front.product.go_to_product', compact('data'));
