@@ -20,6 +20,8 @@
                                 <th>Image</th>
                                 <th>Name</th>
                                 <th>Price</th>
+                                <th>Redirect</th>
+                                <th>Status</th>
                                 <th width="">Action</th>
                             </tr>
                         </thead>
@@ -52,6 +54,14 @@
                 {
                     data: 'price',
                     name: 'price'
+                },
+                {
+                    data: 'au_red',
+                    name: 'au_red'
+                },
+                {
+                    data: 'status',
+                    name: 'status'
                 },
                 {
                     data: 'action',

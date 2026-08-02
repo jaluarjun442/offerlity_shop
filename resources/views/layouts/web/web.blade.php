@@ -141,7 +141,7 @@
                         <div class="collapse dont-collapse-sm contacts" id="collapse_3">
                             <ul>
                                 <!-- <li><i class="ti-home"></i>97845 Baker st. 567<br>Los Angeles - US</li> -->
-                                <li><i class="ti-headphone-alt"></i>+91-91044-70244</li>
+                                <li><i class="ti-headphone-alt"></i>+1-202-753-8003</li>
                                 <li><i class="ti-email"></i><a href="#0">info@offerlity.shop</a></li>
                             </ul>
                         </div>
