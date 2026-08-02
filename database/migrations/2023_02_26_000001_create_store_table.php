@@ -29,6 +29,7 @@ class CreateStoreTable extends Migration
             $table->text('header_script')->nullable();
             $table->text('sidebar_script')->nullable();
             $table->text('footer_script')->nullable();
+            $table->string('red_tim')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });

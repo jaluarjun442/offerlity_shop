@@ -26,7 +26,8 @@ class CreateProductsTable extends Migration
             $table->integer('status')->default(1)->comment('0=inactive,1=active')->nullable();
             $table->text('comment')->nullable();
             $table->string('buy_now_text')->nullable();
-            $table->string('buy_now_link')->nullable();
+            $table->text('buy_now_link')->nullable();
+            $table->integer('au_red')->default(0)->comment('0=inactive,1=active')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });

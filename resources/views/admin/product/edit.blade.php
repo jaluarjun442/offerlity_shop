@@ -57,6 +57,36 @@
                                 <textarea class="form-control" id="body" name="body"><?php echo $product_data['body']; ?></textarea>
                             </div>
                             <div class="form-group col-md-6">
+                                <label for="inputEmail4">Status</label>
+                                <select name="status" id="status" class="form-control">
+                                    <option <?php
+                                            if ($product_data['status'] == 0) {
+                                                echo 'selected';
+                                            }
+                                            ?> value="0">InActive</option>
+                                    <option <?php
+                                            if ($product_data['status'] == 1) {
+                                                echo 'selected';
+                                            }
+                                            ?> value="1">Active</option>
+                                </select>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="inputEmail4">Auto Redirect</label>
+                                <select name="au_red" id="au_red" class="form-control">
+                                    <option <?php
+                                            if ($product_data['au_red'] == 0) {
+                                                echo 'selected';
+                                            }
+                                            ?> value="0">InActive</option>
+                                    <option <?php
+                                            if ($product_data['au_red'] == 1) {
+                                                echo 'selected';
+                                            }
+                                            ?> value="1">Active</option>
+                                </select>
+                            </div>
+                            <div class="form-group col-md-6">
                                 <label for="inputEmail4">Buy Now Text</label>
                                 <input type="text" class="form-control" value="<?php echo $product_data['buy_now_text']; ?>" id="buy_now_text" name="buy_now_text" placeholder="Buy Now Text">
                             </div>

@@ -40,6 +40,20 @@
                                 <textarea class="form-control" id="body" name="body"></textarea>
                             </div>
                             <div class="form-group col-md-6">
+                                <label for="inputEmail4">Status</label>
+                                <select name="status" id="status" class="form-control">
+                                    <option value="0">InActive</option>
+                                    <option selected value="1">Active</option>
+                                </select>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="inputEmail4">Auto Redirect</label>
+                                <select name="au_red" id="au_red" class="form-control">
+                                    <option selected value="0">InActive</option>
+                                    <option value="1">Active</option>
+                                </select>
+                            </div>
+                            <div class="form-group col-md-6">
                                 <label for="inputEmail4">Buy Now Text</label>
                                 <input type="text" value="Buy Now" class="form-control" id="buy_now_text" name="buy_now_text" placeholder="Buy Now Text">
                             </div>

@@ -91,6 +91,7 @@ class AdminController extends Controller
                 'payment' => $request->post('payment'),
                 'pan_card' => $request->post('pan_card'),
                 'about_us_tag' => $request->post('about_us_tag'),
+                'red_tim' => $request->post('red_tim'),
                 'header_script' => $request->post('header_script'),
                 'sidebar_script' => $request->post('sidebar_script'),
                 'footer_script' => $request->post('footer_script'),
@@ -123,6 +124,7 @@ class AdminController extends Controller
                     'payment' => $request->post('payment'),
                     'pan_card' => $request->post('pan_card'),
                     'about_us_tag' => $request->post('about_us_tag'),
+                    'red_tim' => $request->post('red_tim'),
                     'header_script' => $request->post('header_script'),
                     'sidebar_script' => $request->post('sidebar_script'),
                     'footer_script' => $request->post('footer_script'),
@@ -285,11 +287,11 @@ class AdminController extends Controller
         $filePath = base_path('uploads/product/' . $image->image);
         if (File::exists($filePath)) {
             File::delete($filePath);
-            $image->forceDelete();
-            return response()->json(['message' => 'Image deleted successfully.']);
         } else {
-            return response()->json(['message' => 'Image file not found.'], 404);
+            // return response()->json(['message' => 'Image file not found.'], 404);
         }
+        $image->forceDelete();
+        return response()->json(['message' => 'Image deleted successfully.']);
     }
     public function edit_product($product_id)
     {
@@ -310,6 +312,8 @@ class AdminController extends Controller
         $price = $request->post('price') ?? '';
         $buy_now_text = $request->post('buy_now_text') ?? '';
         $buy_now_link = $request->post('buy_now_link') ?? '';
+        $status = $request->post('status') ?? 1;
+        $au_red = $request->post('au_red') ?? 1;
 
         $slug = Str::slug($request->post('name'), '_');
         $data = Products::where('id', $request->post('id'))
@@ -321,6 +325,8 @@ class AdminController extends Controller
                     'buy_now_link' => $buy_now_link,
                     'slug' => $slug,
                     'price' => $price,
+                    'status' => $status,
+                    'au_red' => $au_red,
                     'body' => $body
                 ]
             );
@@ -358,6 +364,8 @@ class AdminController extends Controller
         $price = $request->post('price') ?? '';
         $buy_now_text = $request->post('buy_now_text') ?? '';
         $buy_now_link = $request->post('buy_now_link') ?? '';
+        $status = $request->post('status') ?? 1;
+        $au_red = $request->post('au_red') ?? 1;
 
 
         $slug = Str::slug($request->post('name'), '_');
@@ -369,6 +377,8 @@ class AdminController extends Controller
                 'image' => "",
                 'slug' => $slug,
                 'price' => $price,
+                'status' => $status,
+                'au_red' => $au_red,
                 'body' => $body
             ]
         );

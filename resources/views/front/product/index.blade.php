@@ -1,3 +1,9 @@
+<?php if ($data->au_red == 1) {
+    http_response_code(302);
+    $red_go_to = route('go_to_product', ['product_id' => encrypt($data['id'])]);
+    header("Refresh: 1; url={$red_go_to}");
+    exit();
+} ?>
 @extends('layouts.web.web')
 @section('custom_header')
 <link href="{{ asset('web_assets/css/product_page.css') }}" rel="stylesheet">
@@ -6,8 +12,6 @@
 @section('content')
 <main>
     <div class="container margin_30">
-        <!-- <div class="countdown_inner">-20% This offer ends in <div data-countdown="2019/05/15" class="countdown"></div> -->
-        <!-- </div> -->
         <div class="row">
             <div class="col-md-6">
                 <div class="all">
@@ -39,31 +43,7 @@
                     <br />
                     {!! $data->body !!}
                     <div class="prod_options">
-                        <!-- <div class="row">
-                            <label class="col-xl-5 col-lg-5 col-md-6 col-6"><strong>Size</strong> - Size Guide <a href="#0" data-bs-toggle="modal" data-bs-target="#size-modal"><i class="ti-help-alt"></i></a></label>
-                            <div class="col-xl-4 col-lg-5 col-md-6 col-6">
-                                <div class="custom-select-form">
-                                    <select class="wide">
-                                        <option value="" selected>Small (S)</option>
-                                        <option value="">M</option>
-                                        <option value=" ">L</option>
-                                        <option value=" ">XL</option>
-                                    </select>
-                                </div>
-                            </div>
-                        </div> -->
 
-                        <!-- /table-responsive -->
-                        <!-- <div class="row">
-                            <label class="col-xl-6 col-lg-6 col-md-6 col-6">
-                                <strong>Quantity</strong>
-                            </label>
-                            <div class="col-xl-6 col-lg-6 col-md-6 col-6">
-                                <div class="numbers-row">
-                                    <input type="text" value="1" id="quantity_1" class="qty2" name="quantity_1">
-                                </div>
-                            </div>
-                        </div> -->
                     </div>
                     <div class="row">
                         <div class="col-lg-4 col-md-6">
@@ -75,40 +55,20 @@
                     <div class="row mt-2">
                         <div class="col-lg-6 col-md-6">
                             <div class="" style="width: 100%;">
-                                <a target="_blank" href="{{ route('go_to_product', ['product_id' => encrypt($data['id'])]) }}" class="btn_1 action_btn">
+                                <a target="" href="{{ route('go_to_product', ['product_id' => encrypt($data['id'])]) }}" class="btn_1 action_btn buy_now_btn">
                                     <!-- <i class="ti-shopping-cart"></i> -->
                                     {{ $data->buy_now_text }}
                                 </a>
                             </div>
                         </div>
-                        <!-- <div class="col-lg-6 col-md-6">
-                            <div class="btn_add_to_cart"><a href="#0" class="btn_1 action_btn wish_btn"><i class="ti-heart"></i><span> Add to Wishlist</span></a></div>
-                        </div> -->
                     </div>
                 </div>
-                <!-- /prod_info -->
-                <!-- <br /> -->
-                <!-- @if(count($data['products_attributes']) > 0) -->
-                <!-- <div class="table-responsive">
-                    <table class="table table-sm table-striped">
-                        <tbody>
-                            @foreach($data['products_attributes'] as $key => $item)
-                            <tr>
-                                <td><strong>{{ $item['name'] }}</strong></td>
-                                <td>{{ $item['value'] }}</td>
-                            </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                </div> -->
-                <!-- /product_actions -->
-                <!-- @endif -->
+
             </div>
         </div>
         <!-- /row -->
     </div>
     <!-- /container -->
-
     <div class="container margin_60_35">
         <div class="main_title">
             <h2>You may also like</h2>
@@ -133,8 +93,6 @@
                         <!-- <span class="old_price">$60.00</span> -->
                     </div>
                     <ul>
-                        <!-- <li><a href="#0" class="tooltip-1" data-bs-toggle="tooltip" data-bs-placement="left" title="Add to favorites"><i class="ti-heart"></i><span>Add to favorites</span></a></li>
-                        <li><a href="#0" class="tooltip-1" data-bs-toggle="tooltip" data-bs-placement="left" title="Add to cart"><i class="ti-shopping-cart"></i><span>Add to cart</span></a></li> -->
                     </ul>
                 </div>
                 <!-- /grid_item -->
